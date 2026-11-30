@@ -1,0 +1,175 @@
+
+/**
+ * Check if a newspaper is facing a road.
+ * @return 1 if there are road tiles in front of the two newspaper tiles, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, NewspaperIsFacingRoad, (nearby_tile_class(0,1) == TILE_CLASS_ROAD) && nearby_tile_class(1,1) == TILE_CLASS_ROAD) {return;}
+
+/**
+ * Check if a water-based industry is near land, or a land-based industry is near water
+ * @param required distance from land/water
+ * @return 1 if the industry is greater than the given distance from land/water, else 0
+ */
+switch (FEAT_INDUSTRIES, SELF, DistanceFromWaterOrLand, required, water_distance >= required) {return;}
+
+/**
+ * Check if there are any industries of a given type within a given distance.
+ * @return 1 if there are no industries of the given type within the required distance, else 0.
+ */
+ switch (FEAT_INDUSTRIES, SELF, AvoidIndustryType, industrytype, required_distance, industry_distance(industrytype) > required_distance) {return;}
+
+/**
+ * Check if the industry is being funded (either in-game or in Scenario Editor).
+ * @return 1 if the industry is being funded, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IsBeingFunded, extra_callback_info2 == IND_CREATION_FUND) {return;}
+
+/**
+ * Helper function for IsWithinDistanceToTown()
+ * Note: The sum of the radii is greater than simply the largest radii, but it means larger towns have a greater range for industry placement.
+ * @return the sum of the town's townzone radii.
+ */
+switch (FEAT_INDUSTRIES, PARENT, StoreTownRadii,   town_zone_0_radius_square +
+                                                    town_zone_1_radius_square + 
+                                                    town_zone_2_radius_square + 
+                                                    town_zone_3_radius_square + 
+                                                    town_zone_4_radius_square) {return;}
+
+/**
+ * Checks the distance from an industry to its parent town.
+ * The townzone radii and Euclidean distance are both squared, so we need to sqaure the padding parameter to match.
+ * @param padding Area around the town where industries can spawn.
+ * @return 1 if the industry is within the given distance to the town, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IsWithinDistanceToTown, padding, (town_euclidean_dist(0,0) < ( (padding * padding) + StoreTownRadii()) ) ) {return;}
+
+/**
+ * Check if the industry is near a town - required for secondary industries.
+ * @return 1 if near a town, else 0.
+ */
+ switch (FEAT_INDUSTRIES, SELF, IsNearTown, IsWithinDistanceToTown(15)) {return;}
+
+/**
+ * Is the parent town a city?
+ * @return 1 if it is a city, else 0.
+ */
+switch (FEAT_INDUSTRIES, PARENT, IsCity, is_city) {return;}
+
+/**
+ * Is the parent town a town? (as oppposed to a city)
+ * @return 1 if it is a town, else 0.
+ */
+ switch (FEAT_INDUSTRIES, PARENT, IsTown, !is_city) {return;}
+
+/**
+ * Check if an industry is within a range of elevation.
+ * @param min_z Minimum allowed elevation (inclusive).
+ * @param max_z Maximum allowed elevation (inclusive).
+ * @return 1 if the industry is at or between the specified min and max elevations, or if the Elevation Requirements parameter is disabled, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IndustryElevationCheck, min_z, max_z, (!param_elevation_requirements) || (nearby_tile_height(0,0) >= min_z && nearby_tile_height(0,0) <= max_z)) {return;}
+
+/**
+ * Calculate the x coordinate of an industry's northernmost tile.
+ * @return the x coordinate.
+ */
+switch (FEAT_INDUSTRIES, SELF, GetTileX, var[0x80, 0, 0xFFFFFFFF] % map_x_edge) {return;}
+
+/**
+ * Calculate the y coordinate of an industry's northernmost tile.
+ * @return the y coordinate.
+ */
+switch (FEAT_INDUSTRIES, SELF, GetTileY, var[0x80, 0, 0xFFFFFFFF] / map_x_edge) {return;}
+
+ /**
+ * Check if an industry is in the North quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantN,
+	!param_primary_quadrants || (GetTileX() < (map_x_edge / 2) && GetTileY() < (map_y_edge / 2))
+) {return;}
+
+/**
+ * This function is UNUSED but kept for reference for other NewGRF authors!
+ *
+ * Check if an industry is in the East quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0.
+ */
+
+/*
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantE,
+	!param_primary_quadrants || (GetTileX() < (map_x_edge / 2) && GetTileY() > (map_y_edge / 2))
+) {return;}
+*/
+
+/**
+ * Check if an industry is in the South quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantS,
+	!param_primary_quadrants || (GetTileX() > (map_x_edge / 2) && GetTileY() > (map_y_edge / 2))
+) {return;}
+
+/**
+ * Check if an industry is in the West quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantW,
+	!param_primary_quadrants || (GetTileX() > (map_x_edge / 2) && GetTileY() < (map_y_edge / 2))
+) {return;}
+
+/**
+ * Check if an industry is in the Northeast quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0. 
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantNE,
+    !param_primary_quadrants || ((GetTileX() * map_y_edge) < (GetTileY() * map_x_edge)) && ((GetTileX() * map_y_edge + GetTileY() * map_x_edge) < (map_x_edge * map_y_edge))
+) {return;}
+
+/**
+ * Check if an industry is in the Southeast quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0. 
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantSE,
+    !param_primary_quadrants || ((GetTileX() * map_y_edge) < (GetTileY() * map_x_edge)) && ((GetTileX() * map_y_edge + GetTileY() * map_x_edge) > (map_x_edge * map_y_edge))
+) {return;}
+
+/**
+ * Check if an industry is in the Southwest quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0. 
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantSW,
+    !param_primary_quadrants || ((GetTileX() * map_y_edge) > (GetTileY() * map_x_edge)) && ((GetTileX() * map_y_edge + GetTileY() * map_x_edge) > (map_x_edge * map_y_edge))
+) {return;}
+
+/**
+ * Check if an industry is in the Northwest quadrant of the map.
+ * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0. 
+ */
+switch (FEAT_INDUSTRIES, SELF, IsInQuadrantNW,
+    !param_primary_quadrants || ((GetTileX() * map_y_edge) > (GetTileY() * map_x_edge)) && ((GetTileX() * map_y_edge + GetTileY() * map_x_edge) < (map_x_edge * map_y_edge))
+) {return;}
+
+/**
+ * Check if a secondary industry may be constructed on this tile.
+ * @return 1 if allowed, else 0.
+ */
+switch (FEAT_INDUSTRIES, SELF, CheckSecondaryConstruction, IsBeingFunded() || IsNearTown())
+	{1: return CB_RESULT_LOCATION_ALLOW; return CB_RESULT_LOCATION_DISALLOW;}
+
+/**
+ * Checks if an industry is suitably close to the edge of the map
+ * @returns 1 if it is close enouugh, else 0
+ */
+switch (FEAT_INDUSTRIES, SELF, IsNearMapEdge, 
+	(GetTileX() < 4) ||
+	((map_x_edge - GetTileX()) < 8) ||
+	(GetTileY() < 4) ||
+	((map_y_edge - GetTileY()) < 8)
+) {return;}
+
+/* Empty production block. */
+produce (produce_none, [], [])
+
+/* Base passenger production for secondary industries. */
+produce (produce_secondary_base_passengers, [], [PASS: 4;])

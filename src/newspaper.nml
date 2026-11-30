@@ -1,0 +1,74 @@
+
+item (FEAT_INDUSTRYTILES, ind_tile_newspaper_59) {
+    property {
+        substitute: 59;
+        override: 59;
+        accepted_cargos: [[PASS, 8],[PAPR, 8]];
+    }
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_newspaper_60) {
+    property {
+        substitute: 60;
+        override: 60;
+        accepted_cargos: [[PASS, 8],[PAPR, 8]];
+    }
+}
+
+const REG_NEWSPAPER_PAPER_CONSUME = 1; // Register to store paper consumption.
+const REG_NEWSPAPER_PASS_PRODUCE = 2; // Register to store passenger production.
+
+produce (produce_newspaper,
+    [PAPR: LOAD_TEMP(REG_NEWSPAPER_PAPER_CONSUME);], // consume
+    [MAIL: LOAD_TEMP(REG_NEWSPAPER_PAPER_CONSUME); PASS: LOAD_TEMP(REG_NEWSPAPER_PASS_PRODUCE);], // produce
+    0 // don't run callback again
+)
+
+/* Determine the production level and see if we have enough stored to meet it. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_newspaper_2, [
+	/* Pick a target paper consumption. */
+	STORE_TEMP(min(incoming_cargo_waiting("PAPR"), max(incoming_cargo_waiting("PAPR") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_NEWSPAPER_PAPER_CONSUME),
+
+	/* Store passenger production. */
+	STORE_TEMP(max(PRIMARY_PASSENGER_BASE_PRODUCTION, LOAD_TEMP(REG_NEWSPAPER_PAPER_CONSUME) / PROCESSED_CARGO_PER_PASSENGER), REG_NEWSPAPER_PASS_PRODUCE),
+
+    ]) {
+        produce_newspaper;
+    }
+
+/* If insufficient cargo is waiting, just produce the base amount of passengers. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_newspaper, incoming_cargo_waiting("PAPR") > 0) {
+	1: switch_produce_newspaper_2;
+	produce_secondary_base_passengers;
+}
+
+/* Location check */
+switch (FEAT_INDUSTRIES, SELF, loc_check_newspaper, IsBeingFunded() || (IsCity() && NewspaperIsFacingRoad())) {1: return CB_RESULT_LOCATION_ALLOW; return CB_RESULT_LOCATION_DISALLOW;}
+
+/* Newspaper industry */
+item (FEAT_INDUSTRIES, industry_newspaper, 14) {
+	property {
+		substitute: INDUSTRYTYPE_TEMPERATE_BANK;
+		life_type: IND_LIFE_TYPE_PROCESSING;
+        spec_flags:	bitmask(IND_FLAG_ONLY_IN_TOWNS);
+		cargo_types: [
+		    accept_cargo("PAPR"),
+            produce_cargo("MAIL", 0),
+            produce_cargo("PASS", 0),
+		];
+		name: string(STR_NAME_NEWSPAPER);
+		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_NEWSPAPER));
+        prob_map_gen: 2; // Account for difficulty of finding suitable locatiom
+        prob_in_game: 1;
+        fund_cost_multiplier: 255;
+	}
+	graphics {
+		location_check: loc_check_newspaper;
+        produce_256_ticks: switch_produce_newspaper;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+        extra_text_industry: string(STR_NEWSPAPER_HELPTEXT);
+	}
+}

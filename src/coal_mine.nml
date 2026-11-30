@@ -1,0 +1,267 @@
+
+/* *** Begin Coal Mine *** */
+
+spritelayout sprlay_coal_mine_1_a { // Hoist animation 1
+	ground		{sprite:2022;}
+	building	{sprite:2013; xoffset:7;}
+}
+spritelayout sprlay_coal_mine_1_b { // Hoist animation 2
+	ground		{sprite:2022;}
+	building	{sprite:2014; xoffset:7;}
+}
+spritelayout sprlay_coal_mine_1_c { // Hoist animation 3
+	ground		{sprite:2022;}
+	building	{sprite:2015; xoffset:7;}
+}
+
+spritelayout sprlay_coal_mine_2 { // Long building
+	ground		{sprite:2022;}
+	building	{sprite:2018;}
+}
+
+spritelayout sprlay_coal_mine_3 { // Elevated building
+	ground		{sprite:2022;}
+	building	{sprite:2021;}
+}
+
+spritelayout sprlay_coal_mine_4 { // Single tile coal pile
+	ground		{sprite:2022;}
+	building	{sprite:2025;}
+}
+
+spritelayout sprlay_coal_mine_5_N { // Coal pile N
+	ground		{sprite:2022;}
+	building	{sprite:2023;}
+}
+
+spritelayout sprlay_coal_mine_5_W { // Coal pile W
+	ground		{sprite:2022;}
+	building	{sprite:2024;}
+}
+
+spritelayout sprlay_coal_mine_6 {
+	ground		{sprite:2022;}
+}
+
+/* Coal Mine hoist is only animated when coal is being transported */
+switch (FEAT_INDUSTRYTILES, PARENT, switch_coal_mine_animation_2, this_month_transported("COAL") > 0) {1: return CB_RESULT_START_ANIMATION; return CB_RESULT_STOP_ANIMATION;}
+
+switch (FEAT_INDUSTRYTILES, SELF, switch_coal_mine_animation_1, animation_frame) {
+	0:	sprlay_coal_mine_1_a;
+	1:	sprlay_coal_mine_1_b;
+	2:	sprlay_coal_mine_1_c;
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_1) { // hoist
+property {
+	substitute:				02; 
+	accepted_cargos: 		[[PASS, 8]];
+	animation_info:			[ANIMATION_LOOPING, 3];
+	animation_speed:		2;
+	animation_triggers:		bitmask(ANIM_TRIGGER_INDTILE_DISTRIBUTES_CARGO, ANIM_TRIGGER_INDTILE_INDUSTRY_LOOP);
+}
+graphics {
+	default:				switch_coal_mine_animation_1;
+	anim_control:		switch_coal_mine_animation_2;
+}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_2) { // long building
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_2;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_3) { // elevated building
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_3;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_4) { // single tile coal pile
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_4;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_5_N) { // large coal pile N
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_5_N;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_5_W) { // large coal pile W
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_5_W;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_6) { // blank tile
+property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+graphics {default:		sprlay_coal_mine_6;}}
+
+tilelayout industry_layout_coal_mine {
+	0,0:	ind_tile_coal_mine_1;	0,1:	ind_tile_coal_mine_2;	0,2:	ind_tile_coal_mine_5_N;
+	1,0:	ind_tile_coal_mine_4;	1,1:	ind_tile_coal_mine_3;	1,2:	ind_tile_coal_mine_5_W;
+}
+
+tilelayout industry_layout_coal_mine_2 {
+	0,0:	ind_tile_coal_mine_1;	0,1:	ind_tile_coal_mine_3;	0,2:	ind_tile_coal_mine_2;
+	1,0:	ind_tile_coal_mine_4;	1,1:	ind_tile_coal_mine_4;	1,2:	ind_tile_coal_mine_3;
+}
+
+tilelayout industry_layout_coal_mine_3 {
+	0,0:	ind_tile_coal_mine_2;	0,1:	ind_tile_coal_mine_1;	0,2:	ind_tile_coal_mine_3;
+	1,0:	ind_tile_coal_mine_6;	1,1:	ind_tile_coal_mine_4;
+}
+
+/* Boosted production if Fuel is supplied */
+produce (produce_coal_mine_boosted,
+	[FUEL: FUEL_TO_BOOST;], // Consume
+	[COAL: PRIMARY_BOOSTED_PRODUCTION; PASS: PRIMARY_PASSENGER_BOOSTED_PRODUCTION;], // Produce
+	0 // Don't run callback again
+	)
+
+/* Regular production */
+produce (produce_coal_mine,
+	[], // Consume
+	[COAL: PRIMARY_BASE_PRODUCTION; PASS: PRIMARY_PASSENGER_BASE_PRODUCTION;], // Produce
+	0 // Don't run callback again
+	)
+
+/* Check for Fuel for normal or boosted production */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_coal_mine, incoming_cargo_waiting("FUEL") >= FUEL_TO_BOOST) {1: produce_coal_mine_boosted; produce_coal_mine;}
+
+/* Don't build up too large a stockpile */
+produce (produce_coal_mine_stockpile,
+	[FUEL: 1;],               // Consume
+	[],                       // Produce
+	1                         // Run callback again
+	)
+
+switch (FEAT_INDUSTRIES, SELF, switch_stockpile_coal_mine, incoming_cargo_waiting("FUEL") > MAX_STOCKPILE) {1: produce_coal_mine_stockpile; produce_none;}
+
+/* Location check */
+switch (FEAT_INDUSTRIES, SELF, loc_check_coal_mine, IsBeingFunded() || (IsTown() && IsInQuadrantN() && IndustryElevationCheck(4,255))) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_LOC_ERROR_PRIMARY);}
+
+/* Coal Mine industry */
+item (FEAT_INDUSTRIES, industry_coal_mine, 0) {
+	property {
+		substitute: INDUSTRYTYPE_COAL_MINE;
+		life_type: IND_LIFE_TYPE_EXTRACTIVE;
+        spec_flags:	0;
+		cargo_types: [
+            accept_cargo("FUEL"),
+		    produce_cargo("COAL", 0),
+            produce_cargo("PASS", 0),
+		];
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_COAL_MINE));
+        prob_map_gen: 2; // Account for difficulty of finding suitable locatiom
+        prob_in_game: 0;
+		fund_cost_multiplier: 255;
+		layouts: [
+			industry_layout_coal_mine,
+			industry_layout_coal_mine_2,
+			industry_layout_coal_mine_3,
+		];
+	}
+	graphics {
+		produce_256_ticks: switch_produce_coal_mine;
+		produce_cargo_arrival: switch_stockpile_coal_mine;
+        location_check: loc_check_coal_mine;
+		/* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		extra_text_industry: string(STR_MINE_HELPTEXT);
+	}
+}
+
+/* Coal Mine objects  */
+item (FEAT_OBJECTS, object_item_coal_mine_1) {
+	property {
+		class: "HSIN";
+		classname: string(STR_NAME_OBJECT_MENU);
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		climates_available: ALL_CLIMATES;
+		object_flags: bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		size: [1,1];
+		introduction_date: 1700;
+		num_views: 1;
+	}
+	graphics {
+		default: sprlay_coal_mine_1_a;
+	}
+}
+
+item (FEAT_OBJECTS, object_item_coal_mine_2) {
+	property {
+		class: "HSIN";
+		classname: string(STR_NAME_OBJECT_MENU);
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		climates_available: ALL_CLIMATES;
+		object_flags: bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		size: [1,1];
+		introduction_date: 1700;
+		num_views: 1;
+	}
+	graphics {
+		default: sprlay_coal_mine_2;
+	}
+}
+
+item (FEAT_OBJECTS, object_item_coal_mine_3) {
+	property {
+		class: "HSIN";
+		classname: string(STR_NAME_OBJECT_MENU);
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		climates_available: ALL_CLIMATES;
+		object_flags: bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		size: [1,1];
+		introduction_date: 1700;
+		num_views: 1;
+	}
+	graphics {
+		default: sprlay_coal_mine_3;
+	}
+}
+
+item (FEAT_OBJECTS, object_item_coal_mine_4) {
+	property {
+		class: "HSIN";
+		classname: string(STR_NAME_OBJECT_MENU);
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		climates_available: ALL_CLIMATES;
+		object_flags: bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		size: [1,1];
+		introduction_date: 1700;
+		num_views: 1;
+	}
+	graphics {
+		default: sprlay_coal_mine_4;
+	}
+}
+
+/* Select the correct sprite for the 2-tile coal pile */
+switch (FEAT_OBJECTS, SELF, switch_object_graphics_coal_mine_5, relative_pos) {
+	relative_coord(0, 0): sprlay_coal_mine_5_N;
+	relative_coord(1, 0): sprlay_coal_mine_5_W;
+}
+
+item (FEAT_OBJECTS, object_item_coal_mine_5) {
+	property {
+		class: "HSIN";
+		classname: string(STR_NAME_OBJECT_MENU);
+		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
+		climates_available: ALL_CLIMATES;
+		object_flags: bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+		build_cost_multiplier: 0;
+		remove_cost_multiplier: 0;
+		size: [2,1];
+		introduction_date: 1700;
+		num_views: 1;
+	}
+	graphics {
+		default: switch_object_graphics_coal_mine_5;
+	}
+}
+
+/* *** End Coal Mine *** */

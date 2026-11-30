@@ -1,0 +1,105 @@
+##grflangid 0x01
+##plural 0
+
+STR_GRF_NAME                        :{TITLE} {VERSION}
+STR_GRF_DESC                        :{ORANGE}Vanilla-inspired industries which require serving and growing towns. {BLACK}Recommended for use with a growth script like Renewed Village Growth.{}{}{ORANGE}Visit website for more info!{}{}{BLACK}Created by 2TallTyler.
+
+STR_WEBSITE                         :{WEBSITE}
+
+STR_ERROR_GAME_VERSION              :{TITLE} requires OpenTTD version 14.0, JGR version 0.58, or better.
+STR_ERROR_INCOMPATIBLE_SET          :{YELLOW}{TITLE}{WHITE} is incompatible with {YELLOW}{STRING}{WHITE}.
+
+STR_PARAM_PRIMARY_QUADRANTS_NAME    :Primary industry regions
+STR_PARAM_PRIMARY_QUADRANTS_DESC    :{LTBLUE}Default value: {ORANGE}On{}{WHITE}If enabled, primary industries spawn only in certain parts of the map.
+STR_PARAM_ELEVATION_REQUIREMENTS_NAME :Primary industry elevation requirements
+STR_PARAM_ELEVATION_REQUIREMENTS_DESC :{LTBLUE}Default value: {ORANGE}On{}{WHITE}If enabled, Coal and Iron Mines only spawn above elevation 4, and Farms and Oil Wells only spawn below elevation 4.
+
+STR_IMPORT_EXPORT_HELPTEXT			:{BLACK}Trade deals:{} {YELLOW}Steel {BLACK}-> {YELLOW}Chemicals{} {YELLOW}Goods {BLACK}-> {YELLOW}Fertiliser{} {YELLOW}Food {BLACK}-> {YELLOW}Passengers
+STR_IMPORT_EXPORT_FUNDTEXT			:{BLACK}{}Trade export cargos for import cargos.{}{}Must be funded 1 tile from map edge.
+STR_ERR_IMPORT_EXPORT_LOCATION		:Import/Export must be near map edge.
+
+STR_FACTORY_HELPTEXT                :{BLACK}Recipes:{} {YELLOW}2 of any input{BLACK} -> {YELLOW}1 goods{BLACK} + {YELLOW}1 packaging
+STR_FARM_FOREST_HELPTEXT            :{BLACK}Deliver {YELLOW}fertiliser{BLACK} for double production
+STR_FOOD_PLANT_HELPTEXT             :{BLACK}Recipes:{} {YELLOW}8 livestock{BLACK} + {YELLOW}1 packaging{BLACK} -> {YELLOW}8 food{BLACK}{} {YELLOW}8 grain{BLACK} + {YELLOW}1 packaging{BLACK} -> {YELLOW}8 food{BLACK}
+STR_NEWSPAPER_HELPTEXT              :{BLACK}Recipes:{} {YELLOW}1 paper{BLACK} -> {YELLOW}1 mail
+STR_MINE_HELPTEXT                   :{BLACK}Deliver {YELLOW}fuel{BLACK} for double production
+STR_OIL_REFINERY_HELPTEXT           :{BLACK}Recipes:{} {YELLOW}3 oil{BLACK} -> {YELLOW}1 chemicals{BLACK} + {YELLOW}1 fuel{BLACK} + {YELLOW}1 plastic{BLACK}
+STR_PAPER_MILL_HELPTEXT             :{BLACK}Recipes:{} {YELLOW}8 scrap paper{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}8 paper{} {YELLOW}4 wood chips{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}4 paper{} {YELLOW}4 logs{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}4 paper
+STR_RANCH_HELPTEXT                  :{BLACK}Deliver {YELLOW}grain{BLACK} for double production
+STR_RECYCLING_CENTER_HELPTEXT       :{BLACK}Recipes:{} {YELLOW}4 waste{BLACK} -> {YELLOW}1 scrap metal{BLACK} + {YELLOW}1 scrap paper
+STR_SAWMILL_HELPTEXT                :{BLACK}Recipes:{} {YELLOW}4 wood{BLACK} + {YELLOW}1 chemicals{BLACK} -> {YELLOW}3 lumber{BLACK} + {YELLOW}1 wood chips
+STR_STEEL_MILL_HELPTEXT             :{BLACK}Recipes:{} {YELLOW}3 iron ore{BLACK} + {YELLOW}1 coal{BLACK} -> {YELLOW}3 steel{BLACK}{} {YELLOW}1 scrap metal{BLACK} -> {YELLOW}1 steel
+
+STR_LOC_ERROR_PRIMARY               :Primary industries cannot be funded near cities and must be at a suitable elevation.
+STR_LOC_ERROR_SECONDARY             :Secondary industries must be near a city.
+
+STR_NAME_OBJECT_MENU                :Industry Tiles
+STR_NAME_OBJECT_MENU_FIELDS         :Fields
+
+STR_EMPTY                           :
+
+STR_TOWN                            :{STRING}
+STR_STATION                         :{STRING} {STRING}
+
+STR_NAME_STEEL_MILL                 :Steel Mill
+STR_NAME_IRON_MINE                  :Iron Mine
+STR_NAME_SAWMILL                    :Sawmill
+STR_NAME_FOREST                     :Forest
+STR_NAME_OIL_REFINERY               :Oil Refinery
+STR_NAME_FARM                       :Farm
+STR_NAME_FACTORY                    :Factory
+STR_NAME_COAL_MINE                  :Coal Mine
+STR_NAME_OIL_WELLS                  :Oil Wells
+STR_NAME_PAPER_MILL                 :Paper Mill
+STR_NAME_RECYCLING_CENTER           :Recycling Center
+STR_NAME_FOOD_PROCESSING_PLANT      :Food Processing Plant
+STR_NAME_RANCH                      :Ranch
+STR_NAME_NEWSPAPER                  :Newspaper
+STR_NAME_POWER_PLANT                :Power Plant
+STR_IMPORT_EXPORT					:Import/Export
+
+STR_NAME_FIELD_1					:Field
+
+STR_CARGO_NAME_CHEMICALS			:Chemicals
+STR_CARGO_ABBREV_CHEMICALS			:{TINYFONT}CH
+STR_CARGO_QUANTITY_CHEMICALS		:{WEIGHT} of chemicals
+
+STR_CARGO_NAME_FERT                 :Fertiliser
+STR_CARGO_ABBREV_FERT               :{TINYFONT}FT
+STR_CARGO_QUANTITY_FERT             :{WEIGHT} of fertiliser
+
+STR_CARGO_NAME_FUEL                 :Fuel
+STR_CARGO_ABBREV_FUEL               :{TINYFONT}FU
+STR_CARGO_QUANTITY_FUEL             :{WEIGHT} of fuel
+
+STR_CARGO_NAME_LUMBER				:Lumber
+STR_CARGO_ABBREV_LUMBER				:{TINYFONT}LU
+STR_CARGO_QUANTITY_LUMBER			:{WEIGHT} of lumber
+
+STR_CARGO_NAME_PACK                 :Packaging
+STR_CARGO_ABBREV_PACK               :{TINYFONT}PA
+STR_CARGO_QUANTITY_PACK             :{WEIGHT} of packaging
+
+STR_CARGO_NAME_PLAS                 :Plastic
+STR_CARGO_ABBREV_PLAS               :{TINYFONT}PL
+STR_CARGO_QUANTITY_PLAS             :{WEIGHT} of plastic
+
+STR_CARGO_NAME_SCMT                 :Scrap Metal
+STR_CARGO_ABBREV_SCMT               :{TINYFONT}SM
+STR_CARGO_QUANTITY_SCMT             :{WEIGHT} of scrap metal
+
+STR_CARGO_NAME_SCPR                 :Scrap Paper
+STR_CARGO_ABBREV_SCPR               :{TINYFONT}SR
+STR_CARGO_QUANTITY_SCPR             :{WEIGHT} of scrap paper
+
+STR_CARGO_NAME_LOGS                 :Logs
+STR_CARGO_ABBREV_LOGS               :{TINYFONT}LG
+STR_CARGO_QUANTITY_LOGS             :{WEIGHT} of logs
+
+STR_CARGO_NAME_WASTE				:Waste
+STR_CARGO_ABBREV_WASTE				:{TINYFONT}WS
+STR_CARGO_QUANTITY_WASTE			:{WEIGHT} of waste
+
+STR_CARGO_NAME_WDCH                 :Wood Chips
+STR_CARGO_ABBREV_WDCH               :{TINYFONT}WC
+STR_CARGO_QUANTITY_WDCH             :{WEIGHT} of wood chips

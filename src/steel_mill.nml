@@ -1,0 +1,210 @@
+
+/* *** Begin Steel Mill *** */
+
+spritelayout sprlay_steel_mill_1_N {
+	ground		{sprite:2118;}
+	building	{sprite:2119;}
+}
+spritelayout sprlay_steel_mill_1_E {
+	ground		{sprite:2120;}
+	building	{sprite:2121;}
+}
+spritelayout sprlay_steel_mill_1_W {
+	ground		{sprite:2122;}
+	building	{sprite:2123;}
+}
+spritelayout sprlay_steel_mill_1_S {
+	ground		{sprite:2124;}
+}
+
+spritelayout sprlay_steel_mill_2_N {
+	ground		{sprite:2125;}
+	building	{sprite:2126;}
+}
+spritelayout sprlay_steel_mill_2_W {
+	ground		{sprite:2127;}
+	building	{sprite:2128;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_1_N) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_1_N;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_1_E) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_1_E;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_1_W) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_1_W;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_1_S) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_1_S;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_2_N) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_2_N;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_steel_mill_2_W) {
+	property {
+		substitute:				02;
+        accepted_cargos:        [[PASS, 8]];
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+	}
+	graphics {default:			sprlay_steel_mill_2_W;}
+}
+
+tilelayout industry_layout_steel_mill_1 {
+    0,0: ind_tile_steel_mill_2_N;	0,1: ind_tile_steel_mill_2_N;	0,2: ind_tile_steel_mill_2_N;	0,3: ind_tile_steel_mill_2_N;
+    1,0: ind_tile_steel_mill_2_W;	1,1: ind_tile_steel_mill_2_W;	1,2: ind_tile_steel_mill_2_W;	1,3: ind_tile_steel_mill_2_W;
+
+    2,0: ind_tile_steel_mill_2_N;	2,1: ind_tile_steel_mill_2_N;	2,2: ind_tile_steel_mill_1_N;	2,3: ind_tile_steel_mill_1_E;
+    3,0: ind_tile_steel_mill_2_W;	3,1: ind_tile_steel_mill_2_W;	3,2: ind_tile_steel_mill_1_W;	3,3: ind_tile_steel_mill_1_S;
+
+    4,0: ind_tile_steel_mill_1_N;	4,1: ind_tile_steel_mill_1_E;	4,2: ind_tile_steel_mill_1_N;	4,3: ind_tile_steel_mill_1_E;
+    5,0: ind_tile_steel_mill_1_W;	5,1: ind_tile_steel_mill_1_S;	5,2: ind_tile_steel_mill_1_W;	5,3: ind_tile_steel_mill_1_S;
+}
+
+ const REG_STEELMILL_SCMT_CONSUME = 1; // Register to store scrap metal consumption.
+ const REG_STEELMILL_IORE_CONSUME = 2; // Register to store iron ore consumption (coal consumption is computed at 1/3 this amount).
+ const REG_STEELMILL_PASS_PRODUCE = 3; // Register to store passenger production.
+
+ const IORE_PER_COAL = 3; // Amount of iron ore to consume per coal.
+
+produce (produce_steel_mill,
+    [SCMT: LOAD_TEMP(REG_STEELMILL_SCMT_CONSUME); COAL: LOAD_TEMP(2) / 3; IORE: LOAD_TEMP(2);],  // consume
+    [STEL: LOAD_TEMP(REG_STEELMILL_SCMT_CONSUME) + LOAD_TEMP(2); PASS: LOAD_TEMP(3);], 			// produce
+    0                                                               	// don't run callback again
+)
+
+/* Determine the production level and see if we have enough stored to meet it. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_steel_mill_2, [
+    /* Determine how much scrap to consume. */
+	STORE_TEMP(min(incoming_cargo_waiting("SCMT"), max(incoming_cargo_waiting("SCMT") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_STEELMILL_SCMT_CONSUME),
+
+	/* Pick a target consumption for iron ore, without considering coal yet. */
+	STORE_TEMP(min(incoming_cargo_waiting("IORE"), max(incoming_cargo_waiting("IORE") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_STEELMILL_IORE_CONSUME),
+
+	/* Check coal available and scale iron ore consumption accordingly. */
+	STORE_TEMP(min(incoming_cargo_waiting("COAL"), LOAD_TEMP(REG_STEELMILL_IORE_CONSUME) / IORE_PER_COAL) * IORE_PER_COAL, REG_STEELMILL_IORE_CONSUME),
+
+	/* Store passenger production. */
+	STORE_TEMP(max(PRIMARY_PASSENGER_BASE_PRODUCTION, (LOAD_TEMP(REG_STEELMILL_SCMT_CONSUME) + LOAD_TEMP(REG_STEELMILL_IORE_CONSUME)) / PROCESSED_CARGO_PER_PASSENGER), REG_STEELMILL_PASS_PRODUCE),
+
+    ]) {
+        produce_steel_mill;
+    }
+
+
+/* If insufficient cargo is waiting, just produce the base amount of passengers. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_steel_mill, incoming_cargo_waiting("SCMT") >= 1 || (incoming_cargo_waiting("IORE") >= 3 && incoming_cargo_waiting("COAL") >= 1)) {
+	1: switch_produce_steel_mill_2;
+	produce_secondary_base_passengers;
+}
+
+item (FEAT_INDUSTRIES, industry_steel_mill, 2) {
+	property {
+		substitute: INDUSTRYTYPE_STEEL_MILL;
+		override: INDUSTRYTYPE_STEEL_MILL;
+		life_type: IND_LIFE_TYPE_PROCESSING;
+		cargo_types: [
+            accept_cargo("IORE"),
+		    accept_cargo("COAL"),
+            accept_cargo("SCMT"),
+            produce_cargo("STEL", 0),
+            produce_cargo("PASS", 0),
+		];
+		name: TTD_STR_INDUSTRY_NAME_STEEL_MILL;
+		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_STEEL_MILL));
+        prob_map_gen: 1;
+        prob_in_game: 0;
+		fund_cost_multiplier: 255;
+		layouts: [industry_layout_steel_mill_1,];
+		map_colour: 10;
+	}
+	graphics {
+		location_check: CheckSecondaryConstruction;
+		produce_256_ticks: switch_produce_steel_mill;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		extra_text_industry: string(STR_STEEL_MILL_HELPTEXT);
+	}
+}
+
+switch (FEAT_OBJECTS, SELF, switch_object_graphics_steel_mill_1, relative_pos) {
+	relative_coord(0, 0): sprlay_steel_mill_1_N;
+	relative_coord(0, 1): sprlay_steel_mill_1_E;
+	relative_coord(1, 0): sprlay_steel_mill_1_W;
+    relative_coord(1, 1): sprlay_steel_mill_1_S;
+}
+
+switch (FEAT_OBJECTS, SELF, switch_object_graphics_steel_mill_2, relative_pos) {
+	relative_coord(0, 0): sprlay_steel_mill_2_N;
+	relative_coord(1, 0): sprlay_steel_mill_2_W;
+}
+
+item (FEAT_OBJECTS, object_item_steel_mill_1) {
+	property {
+		class:					"HSIN";
+		classname:				string(STR_NAME_OBJECT_MENU);
+		name:					TTD_STR_INDUSTRY_NAME_STEEL_MILL;
+		climates_available:		ALL_CLIMATES;
+		build_cost_multiplier:	0;
+		remove_cost_multiplier:	0;
+		size:					[2,2];
+		introduction_date:		1856;
+		num_views:				1;
+	}
+	graphics {
+		default:				switch_object_graphics_steel_mill_1;
+		purchase:				sprlay_steel_mill_1_N;
+	}
+}
+
+item (FEAT_OBJECTS, object_item_steel_mill_2) {
+	property {
+		class:					"HSIN";
+		classname:				string(STR_NAME_OBJECT_MENU);
+		name:					TTD_STR_INDUSTRY_NAME_STEEL_MILL;
+		climates_available:		ALL_CLIMATES;
+		build_cost_multiplier:	0;
+		remove_cost_multiplier:	0;
+		size:					[2,1];
+		introduction_date:		1856;
+		num_views:				1;
+	}
+	graphics {
+		default:				switch_object_graphics_steel_mill_2;
+		purchase:				sprlay_steel_mill_2_N;
+	}
+}
+
+/* *** End Steel Mill *** */

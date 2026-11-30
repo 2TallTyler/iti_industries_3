@@ -1,0 +1,3 @@
+VERSION			:3.0-beta1
+TITLE			:ITI Industries
+WEBSITE         :https://github.com/2TallTyler/iti_industries_3/blob/master/README.md

@@ -1,0 +1,407 @@
+/* *** Begin Food Processing Plant *** */
+
+spritelayout sprlay_food_processing_plant_shed { // Main building
+	ground		{sprite:2022;}
+	building	{sprite:2190;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+
+spritelayout sprlay_food_processing_plant_dock { // Loading dock
+	ground		{sprite:2022;}
+	building	{sprite:2193;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+
+spritelayout sprlay_food_processing_plant_silo { // Large silo
+	ground		{sprite:1420;}
+	building	{sprite:2196;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+
+spritelayout sprlay_food_processing_plant_yard { // grass and fence
+	ground		{sprite:2022;}
+	building	{sprite:2199;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+
+spritelayout sprlay_food_processing_plant_pumps_box { // Pumps with boxes
+	ground		{sprite:1420;}
+	building	{sprite:2349;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+
+spritelayout sprlay_food_processing_plant_pumps_reflector { // Pumps with reflector
+	ground		{sprite:1420;}
+	building	{sprite:2352;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+spritelayout sprlay_food_processing_plant_silos { // Twin silos
+	ground		{sprite:1420;}
+	building	{sprite:2115;
+				recolour_mode: RECOLOUR_REMAP;
+				palette: PALETTE_USE_DEFAULT;}
+}
+spritelayout sprlay_food_processing_plant_office { // Office
+	ground		{sprite:1420;}
+	building	{sprite:2095; yoffset:2; xoffset:2;}
+}
+	
+spritelayout sprlay_food_processing_plant_paved { // Empty paved tilelayout
+	ground		{sprite:1420;}	
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_shed) {
+	property {
+		substitute:				11;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_shed;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_dock) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_dock;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_silo) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_silo;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_yard) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_yard;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_pumps_box) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_pumps_box;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_pumps_reflector) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_pumps_reflector;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_twin_silos) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_silos;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_office) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_office;
+	}
+}
+item (FEAT_INDUSTRYTILES, ind_tile_food_processing_plant_paved) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos: 		[[PASS, 8]];
+	}
+	graphics {
+		default:				sprlay_food_processing_plant_paved;
+	}
+}
+
+tilelayout industry_layout_food_processing_plant_1 {
+	0,0:	ind_tile_food_processing_plant_twin_silos;
+	0,1:	ind_tile_food_processing_plant_twin_silos;
+	0,2:	ind_tile_food_processing_plant_dock;
+	
+	1,0:	ind_tile_food_processing_plant_shed;
+	1,1:	ind_tile_food_processing_plant_shed;
+	1,2:	ind_tile_food_processing_plant_dock;
+
+	2,0:	ind_tile_food_processing_plant_shed;
+	2,1:	ind_tile_food_processing_plant_shed;
+}
+
+tilelayout industry_layout_food_processing_plant_2 {
+	0,0:	ind_tile_food_processing_plant_twin_silos;
+	0,1:	ind_tile_food_processing_plant_shed;
+	0,2:	ind_tile_food_processing_plant_dock;
+	
+	1,0:	ind_tile_food_processing_plant_shed;
+	1,1:	ind_tile_food_processing_plant_shed;
+	1,2:	ind_tile_food_processing_plant_office;
+}
+
+tilelayout industry_layout_food_processing_plant_3 {
+	0,0:	ind_tile_food_processing_plant_twin_silos;
+	0,1:	ind_tile_food_processing_plant_dock;
+	
+	1,0:	ind_tile_food_processing_plant_shed;
+	1,1:	ind_tile_food_processing_plant_dock;
+	
+	2,0:	ind_tile_food_processing_plant_shed;
+	2,1:	ind_tile_food_processing_plant_yard;
+	
+	3,0:	ind_tile_food_processing_plant_shed;
+	3,1:	ind_tile_food_processing_plant_yard;
+}
+
+
+const REG_FOODPLANT_LVST_CONSUME = 1; // Register to store livestock consumption.
+const REG_FOODPLANT_GRAI_CONSUME = 2; // Register to store grain consumption.
+const REG_FOODPLANT_PACK_CONSUME = 3; // Register to store packaging consumption.
+const REG_FOODPLANT_TOTAL_PRODUCE = 4; // Register to store paper and mail production.
+const REG_FOODPLANT_PASS_PRODUCE = 5; // Register to store livestock consumption.
+
+const LVST_PER_PACK = 8;
+const GRAI_PER_PACK = 8;
+
+produce (produce_food_processing_plant,
+    [LVST: LOAD_TEMP(REG_FOODPLANT_LVST_CONSUME); GRAI: LOAD_TEMP(REG_FOODPLANT_GRAI_CONSUME) / 3; PACK: LOAD_TEMP(REG_FOODPLANT_PACK_CONSUME);], // consume
+    [FOOD: LOAD_TEMP(REG_FOODPLANT_TOTAL_PRODUCE); PASS: LOAD_TEMP(REG_FOODPLANT_PASS_PRODUCE);], // produce
+    0 // don't run callback again
+)
+
+/* Determine the production level and see if we have enough stored to meet it. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_food_processing_plant_2, [
+    /* Determine how much livestock to consume, without considering packaging yet. */
+	STORE_TEMP(min(incoming_cargo_waiting("LVST"), max(incoming_cargo_waiting("LVST") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_FOODPLANT_LVST_CONSUME),
+	/* Check packaging available and scale livestock consumption accordingly. */
+	STORE_TEMP(min(incoming_cargo_waiting("PACK"), LOAD_TEMP(REG_FOODPLANT_LVST_CONSUME) / LVST_PER_PACK) * LVST_PER_PACK, REG_FOODPLANT_LVST_CONSUME),
+	/* Update running total of packaging used. */
+	STORE_TEMP(LOAD_TEMP(REG_FOODPLANT_LVST_CONSUME) / LVST_PER_PACK, REG_FOODPLANT_PACK_CONSUME),
+
+	/* Determine how much grain to consume, without considering packaging yet. */
+	STORE_TEMP(min(incoming_cargo_waiting("GRAI"), max(incoming_cargo_waiting("GRAI") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_FOODPLANT_GRAI_CONSUME),
+	/* Check packaging available and scale grain consumption accordingly. */
+	STORE_TEMP(min(incoming_cargo_waiting("PACK") - LOAD_TEMP(REG_FOODPLANT_PACK_CONSUME), LOAD_TEMP(REG_FOODPLANT_GRAI_CONSUME) / GRAI_PER_PACK) * GRAI_PER_PACK, REG_FOODPLANT_GRAI_CONSUME),
+	/* Update running total of packaging used. */
+	STORE_TEMP(LOAD_TEMP(REG_FOODPLANT_PACK_CONSUME) + (LOAD_TEMP(REG_FOODPLANT_GRAI_CONSUME) / GRAI_PER_PACK), REG_FOODPLANT_PACK_CONSUME),
+
+	/* Sum up total production. */
+	STORE_TEMP(LOAD_TEMP(REG_FOODPLANT_LVST_CONSUME) + LOAD_TEMP(REG_FOODPLANT_GRAI_CONSUME), REG_FOODPLANT_TOTAL_PRODUCE),
+
+	/* Store passenger production. */
+	STORE_TEMP(max(4, (LOAD_TEMP(REG_FOODPLANT_LVST_CONSUME) + LOAD_TEMP(REG_FOODPLANT_GRAI_CONSUME)) / PROCESSED_CARGO_PER_PASSENGER), REG_FOODPLANT_PASS_PRODUCE),
+
+    ]) {
+        produce_food_processing_plant;
+    }
+
+
+/* If insufficient cargo is waiting, just produce the base amount of passengers. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_food_processing_plant, incoming_cargo_waiting("PACK") > 0 && (incoming_cargo_waiting("LVST") >= LVST_PER_PACK || incoming_cargo_waiting("GRAI") >= GRAI_PER_PACK)) {
+	1: switch_produce_food_processing_plant_2;
+	produce_secondary_base_passengers;
+}
+
+item (FEAT_INDUSTRIES, industry_food_processing_plant, 7) {
+    property {
+        substitute: INDUSTRYTYPE_FOOD_PROCESSING_PLANT;
+        override: INDUSTRYTYPE_FOOD_PROCESSING_PLANT;
+        life_type: IND_LIFE_TYPE_PROCESSING;
+        spec_flags: 0;
+        cargo_types: [
+            accept_cargo("LVST"),
+            accept_cargo("GRAI"),
+            accept_cargo("PACK"),
+            produce_cargo("FOOD", 0),
+            produce_cargo("PASS", 0),
+        ];
+        name: string(STR_NAME_FOOD_PROCESSING_PLANT);
+        nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_FOOD_PROCESSING_PLANT));
+        prob_map_gen: 1;
+        prob_in_game: 0;
+        map_colour: 44;
+        fund_cost_multiplier: 255;
+        layouts: [
+            industry_layout_food_processing_plant_1,
+            industry_layout_food_processing_plant_2,
+            industry_layout_food_processing_plant_3,
+        ];
+    }
+    graphics {
+        colour: COLOUR_RED;
+		location_check: CheckSecondaryConstruction;
+        produce_256_ticks: switch_produce_food_processing_plant;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+        extra_text_industry: string(STR_FOOD_PLANT_HELPTEXT);
+    }
+}
+
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_1) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_shed;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_2) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_dock;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_3) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_silo;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_4) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_yard;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_5) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_pumps_box;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_6) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_pumps_reflector;
+        colour:					COLOUR_RED;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_food_processing_plant_7) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_FOOD_PROCESSING_PLANT);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1945;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_food_processing_plant_silos;
+        colour:					COLOUR_RED;
+    }
+}
+
+/* *** End Food Processing Plant *** */

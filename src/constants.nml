@@ -1,0 +1,20 @@
+
+
+/* Cargo amounts */
+
+const PRIMARY_BASE_PRODUCTION = 16; // Base production per 256 ticks.
+const PRIMARY_BOOSTED_PRODUCTION = PRIMARY_BASE_PRODUCTION * 2; // Boosted production per 256 ticks.
+const PRIMARY_PASSENGER_BASE_PRODUCTION = 4; // Base passenger production per 256 ticks.
+const PRIMARY_PASSENGER_BOOSTED_PRODUCTION = PRIMARY_PASSENGER_BASE_PRODUCTION * 2; // Boosted passenger production per 256 ticks.
+
+const SECONDARY_DEFAULT_CONSUMPTION = 48; // Default target consumption rate for a secondary industry.
+
+const PROCESSED_CARGO_PER_PASSENGER = 4; // How many units of cargo are needed for a secondary industry to produce one passenger?
+
+const FERTILISER_TO_BOOST = 3; // Fertiliser needed to boost organic industry production.
+const FUEL_TO_BOOST = 3; // Fuel needed to boost mine industry production.
+const GRAIN_TO_BOOST = 3; // Fuel needed to boost ranch industry production.
+
+const MAX_STOCKPILE = 4096; // Max stockpile before we throw away cargo.
+
+const STOCKPILE_CONSUMPTION_RATE = 4; // How much of each stockpile to consume per production tick, in total/n. Probably poorly-named.

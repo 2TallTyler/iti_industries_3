@@ -1,0 +1,277 @@
+
+/* *** Begin Recycling Plant *** */
+
+spritelayout sprlay_recycling_center_yard { // Empty yard
+	ground		{sprite:1420;}
+	building	{sprite:2212;}
+}
+
+spritelayout sprlay_recycling_center_closed { // Tall building closed
+	ground		{sprite:1420;}
+	building	{sprite:2205;}
+}
+
+spritelayout sprlay_recycling_center_open { // Tall building open
+	ground		{sprite:1420;}
+	building	{sprite:2206;}
+}
+
+spritelayout sprlay_recycling_center_stack { // Smokestack building empty yard
+	ground		{sprite:1420;}
+	building	{sprite:2208;}
+}
+
+spritelayout sprlay_recycling_center_canopy { // Canopy
+	ground		{sprite:1420;}
+	building	{sprite:2214; xoffset:-3; yoffset:-3;}
+}
+
+spritelayout sprlay_recycling_center_mill { // Mill building
+	ground		{sprite:1420;}
+	building	{sprite:2202;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_yard) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_yard;
+	}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_closed) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_closed;
+	}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_open) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_open;
+	}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_stack) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_stack;
+	}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_canopy) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_canopy;
+	}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_recycling_center_mill) {
+	property {
+		substitute:				02;
+		special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);
+		accepted_cargos:		[[PASS, 8]];
+	}
+	graphics {
+		default:			sprlay_recycling_center_mill;
+	}
+}
+
+tilelayout industry_layout_recycling_center_1 {
+	0,0:	ind_tile_recycling_center_stack;		0,1:	ind_tile_recycling_center_open;	0,2:	ind_tile_recycling_center_open;
+	1,0:	ind_tile_recycling_center_mill;		1,1:	ind_tile_recycling_center_open;	1,2:	ind_tile_recycling_center_open;
+	2,0:	ind_tile_recycling_center_closed;		2,1:	ind_tile_recycling_center_canopy;	2,2:	ind_tile_recycling_center_closed;
+}
+
+const REG_RECYCLING_WASTE_CONSUME = 1; // Register to store waste consumption.
+const REG_RECYCLING_PASS_PRODUCE = 2; // Register to store passenger production.
+
+const WASTE_PER_OUTPUT = 4; // How much waste is required per unit of output cargo?
+
+produce (produce_recycling_center,
+    [WSTE: LOAD_TEMP(REG_RECYCLING_WASTE_CONSUME);], // consume
+    [SCMT: LOAD_TEMP(REG_RECYCLING_WASTE_CONSUME) / WASTE_PER_OUTPUT; SCPR: LOAD_TEMP(REG_RECYCLING_WASTE_CONSUME) / WASTE_PER_OUTPUT; PASS: LOAD_TEMP(REG_RECYCLING_PASS_PRODUCE);], // produce
+    0 // don't run callback again
+)
+
+/* Determine the production level and see if we have enough stored to meet it. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_recycling_center_2, [
+	/* Pick a target waste consumption. */
+	STORE_TEMP(min(incoming_cargo_waiting("WSTE"), max(incoming_cargo_waiting("WSTE") / STOCKPILE_CONSUMPTION_RATE, SECONDARY_DEFAULT_CONSUMPTION)), REG_RECYCLING_WASTE_CONSUME),
+
+	/* Store passenger production. */
+	STORE_TEMP(max(PRIMARY_PASSENGER_BASE_PRODUCTION, LOAD_TEMP(REG_RECYCLING_WASTE_CONSUME) / PROCESSED_CARGO_PER_PASSENGER), REG_RECYCLING_PASS_PRODUCE),
+
+    ]) {
+        produce_recycling_center;
+    }
+
+/* If insufficient cargo is waiting, just produce the base amount of passengers. */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_recycling_center, incoming_cargo_waiting("WSTE") >= WASTE_PER_OUTPUT) {
+	1: switch_produce_recycling_center_2;
+	produce_secondary_base_passengers;
+}
+
+item (FEAT_INDUSTRIES, industry_recycling_center, 13) {
+    property {
+        substitute: INDUSTRYTYPE_PAPER_MILL;
+        life_type: IND_LIFE_TYPE_PROCESSING;
+        spec_flags: 0;
+        cargo_types: [
+            accept_cargo("WSTE"),
+            produce_cargo("SCMT", 0),
+            produce_cargo("SCPR", 0),
+            produce_cargo("PASS", 0),
+        ];
+        name: string(STR_NAME_RECYCLING_CENTER);
+        nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_RECYCLING_CENTER));
+        prob_map_gen: 1;
+        prob_in_game: 0;
+        fund_cost_multiplier: 255;
+        map_colour: 95;
+        layouts: [
+            industry_layout_recycling_center_1,
+        ];
+    }
+    graphics {
+		location_check: CheckSecondaryConstruction;
+        produce_256_ticks: switch_produce_recycling_center;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+        extra_text_industry: string(STR_RECYCLING_CENTER_HELPTEXT);
+    }
+}
+
+/* Objects */
+
+item (FEAT_OBJECTS, object_item_recycling_center_yard) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_yard;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_recycling_center_closed) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_closed;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_recycling_center_open) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_open;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_recycling_center_stack) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_stack;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_recycling_center_canopy) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_canopy;
+    }
+}
+
+item (FEAT_OBJECTS, object_item_recycling_center_mill) {
+    property {
+        class:					"HSIN";
+        classname:				string(STR_NAME_OBJECT_MENU);
+        name:					string(STR_NAME_RECYCLING_CENTER);
+        climates_available:		ALL_CLIMATES;
+        object_flags:			bitmask(OBJ_FLAG_ANYTHING_REMOVE);
+        build_cost_multiplier:	0;
+        remove_cost_multiplier:	0;
+        size:					[1,1];
+        introduction_date:		1956;
+        num_views:				1;
+    }
+    graphics {
+        default:				sprlay_recycling_center_mill;
+    }
+}
+
+/* *** End Recycling Plant *** */

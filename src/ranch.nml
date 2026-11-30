@@ -1,0 +1,155 @@
+
+/* *** Begin Ranch *** */
+
+spritelayout sprlay_ranch_1_N { // Farmhouse N
+	ground		{sprite:2106;}
+	building	{sprite:2108;}
+}
+
+spritelayout sprlay_ranch_1_E { // Farmhouse W
+	ground		{sprite:2107;}
+	building	{sprite:2109;}
+}
+
+spritelayout sprlay_ranch_2 { // Hay shed
+	ground		{sprite:2110;}
+	building	{sprite:2111;}
+}
+
+spritelayout sprlay_ranch_3 { // Barn
+	ground		{sprite:2112;}
+	building	{sprite:2113;}
+}
+
+spritelayout sprlay_ranch_4 { // Silos
+	ground		{sprite:2116;}
+	building	{sprite:2115;}
+}
+
+spritelayout sprlay_ranch_5 { // Ranchyard
+	ground		{sprite:2116;}
+	building	{sprite:2117;}
+}
+
+spritelayout sprlay_ranch_6 { // Empty tile
+	ground		{sprite:2116;}
+}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_1_N) { // House north
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_1_N;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_1_E) { // House east
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_1_E;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_2) { // Hay shed
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_2;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_3) { // Barn
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_3;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_4) { // Silos
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_4;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_5) { // Farmyard
+property {substitute:	02; special_flags:			bitmask(INDTILE_FLAG_ACCEPT_ALL);}
+graphics {default:		sprlay_ranch_5;}}
+
+item (FEAT_INDUSTRYTILES, ind_tile_ranch_6) { // empty tile
+property {substitute:	02;}
+graphics {default:		sprlay_ranch_6;}}
+
+tilelayout industry_layout_ranch_1 {
+	0,0:	ind_tile_ranch_1_N;	0,1:	ind_tile_ranch_1_E;	0,2:	ind_tile_ranch_4;
+	1,0:	ind_tile_ranch_5;	1,1:	ind_tile_ranch_6;	1,2:	ind_tile_ranch_5;
+    2,0:	ind_tile_ranch_5;	2,1:	ind_tile_ranch_6;	2,2:	ind_tile_ranch_5;
+    3,0:	ind_tile_ranch_3;	3,1:	ind_tile_ranch_6;	3,2:	ind_tile_ranch_5;
+}
+tilelayout industry_layout_ranch_2 {
+	0,0:	ind_tile_ranch_1_N;	0,1:	ind_tile_ranch_1_E;	0,2:	ind_tile_ranch_2;
+	1,0:	ind_tile_ranch_3;	1,1:	ind_tile_ranch_6;	1,2:	ind_tile_ranch_6;
+    2,0:	ind_tile_ranch_5;	2,1:	ind_tile_ranch_5;	2,2:	ind_tile_ranch_5;
+    3,0:	ind_tile_ranch_5;	3,1:	ind_tile_ranch_5;	3,2:	ind_tile_ranch_5;
+}
+tilelayout industry_layout_ranch_3 {
+	0,0:	ind_tile_ranch_5;	0,1:	ind_tile_ranch_5;	0,2:	ind_tile_ranch_5;
+	1,0:	ind_tile_ranch_5;	1,1:	ind_tile_ranch_5;	1,2:	ind_tile_ranch_5;
+    2,0:	ind_tile_ranch_3;	2,1:	ind_tile_ranch_4;	2,2:	ind_tile_ranch_6;
+    3,0:	ind_tile_ranch_1_N;	3,1:	ind_tile_ranch_1_E;	3,2:	ind_tile_ranch_2;
+}
+tilelayout industry_layout_ranch_4 {
+	0,0:	ind_tile_ranch_5;	0,1:	ind_tile_ranch_5;	0,2:	ind_tile_ranch_5;
+	1,0:	ind_tile_ranch_5;	1,1:	ind_tile_ranch_4;	1,2:	ind_tile_ranch_5;
+    2,0:	ind_tile_ranch_5;	2,1:	ind_tile_ranch_1_N;	2,2:	ind_tile_ranch_1_E;
+    3,0:	ind_tile_ranch_5;	3,1:	ind_tile_ranch_3;	3,2:	ind_tile_ranch_6;
+}
+
+/* Boosted production if fertilizer is supplied */
+produce (produce_ranch_boosted,
+	[GRAI: GRAIN_TO_BOOST;], // Consume
+	[LVST: PRIMARY_BOOSTED_PRODUCTION;], // Produce
+	0 // Don't run callback again
+	)
+
+/* Regular production */
+produce (produce_ranch,
+	[], // Consume
+	[LVST: PRIMARY_BASE_PRODUCTION;], // Produce
+	0 // Don't run callback again
+	)
+
+/* Check for Grain for normal or boosted production */
+switch (FEAT_INDUSTRIES, SELF, switch_produce_ranch, incoming_cargo_waiting("GRAI") >= GRAIN_TO_BOOST) {1: produce_ranch_boosted; produce_ranch;}
+
+/* Don't build up too large a stockpile */
+produce (produce_ranch_stockpile,
+	[GRAI: 1;],               // Consume
+	[],                       // Produce
+	1                         // Run callback again
+	)
+
+switch (FEAT_INDUSTRIES, SELF, switch_stockpile_ranch, incoming_cargo_waiting("GRAI") > MAX_STOCKPILE) {1: produce_ranch_stockpile; produce_none;}
+
+
+/* Location check */
+switch (FEAT_INDUSTRIES, SELF, loc_check_ranch, IsBeingFunded() || (IsTown() && IsInQuadrantSW())) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_LOC_ERROR_PRIMARY);}
+
+item (FEAT_INDUSTRIES, industry_ranch, 12) {
+    property {
+        substitute: INDUSTRYTYPE_TEMPERATE_ARCTIC_FARM;
+        life_type: IND_LIFE_TYPE_ORGANIC;
+        spec_flags: 0;
+        cargo_types: [
+            accept_cargo("GRAI"),
+            produce_cargo("LVST", 0),
+        ];
+        name: string(STR_NAME_RANCH);
+        nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_RANCH));
+        prob_map_gen: 1;
+        prob_in_game: 0;
+        map_colour: 101;
+        fund_cost_multiplier: 255;
+        layouts: [
+            industry_layout_ranch_1,
+            industry_layout_ranch_2,
+            industry_layout_ranch_3,
+            industry_layout_ranch_4,
+        ];
+    }
+    graphics {
+		produce_256_ticks: switch_produce_ranch;
+		produce_cargo_arrival: switch_stockpile_ranch;
+        location_check: loc_check_ranch;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		extra_text_industry: string(STR_RANCH_HELPTEXT);
+    }
+}
+
+/* *** End Ranch *** */
