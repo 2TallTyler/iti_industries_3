@@ -83,14 +83,14 @@ tilelayout industry_layout_iron_mine {
 /* Boosted production if Fuel is supplied */
 produce (produce_iron_mine_boosted,
 	[FUEL: FUEL_TO_BOOST;], // Consume
-	[IORE: PRIMARY_BASE_PRODUCTION; PASS: PRIMARY_PASSENGER_BOOSTED_PRODUCTION;], // Produce
+	[IORE: PRIMARY_BOOSTED_PRODUCTION; PASS: PRIMARY_PASSENGER_BOOSTED_PRODUCTION;], // Produce
 	0 // Don't run callback again
 	)
 
 /* Regular production */
 produce (produce_iron_mine,
 	[], // Consume
-	[IORE: PRIMARY_BOOSTED_PRODUCTION; PASS: PRIMARY_PASSENGER_BASE_PRODUCTION;], // Produce
+	[IORE: PRIMARY_BASE_PRODUCTION; PASS: PRIMARY_PASSENGER_BASE_PRODUCTION;], // Produce
 	0 // Don't run callback again
 	)
 
