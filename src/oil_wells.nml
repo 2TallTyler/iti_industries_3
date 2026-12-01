@@ -128,11 +128,11 @@ item (FEAT_INDUSTRIES, industry_oil_wells, 8) {
 		substitute: INDUSTRYTYPE_OIL_WELLS;
 		life_type: IND_LIFE_TYPE_EXTRACTIVE;
 		cargo_types: [
-			produce_cargo("OIL_", 16),
+			produce_cargo("OIL_", PRIMARY_BASE_PRODUCTION),
 		];
 		name: TTD_STR_INDUSTRY_NAME_OIL_WELLS;
 		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_OIL_WELLS));
-        prob_map_gen: 1;
+        prob_map_gen: PRIMARY_IND_PROB;
         prob_in_game: 0;
 		fund_cost_multiplier: 255;
 		layouts: [

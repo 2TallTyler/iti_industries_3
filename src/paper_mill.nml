@@ -235,7 +235,7 @@ item (FEAT_INDUSTRIES, industry_paper_mill, 10) {
 		];
 		name: TTD_STR_INDUSTRY_NAME_PAPER_MILL;
 		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_PAPER_MILL));
-		prob_map_gen: 1;
+		prob_map_gen: SECONDARY_IND_PROB;
 		prob_in_game: 0;
 		fund_cost_multiplier: 255;
 		map_colour: 184;

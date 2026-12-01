@@ -146,7 +146,7 @@ item (FEAT_INDUSTRIES, industry_coal_mine, 0) {
 		];
 		name: TTD_STR_INDUSTRY_NAME_COAL_MINE;
 		nearby_station_name: string(STR_STATION, string(STR_TOWN), string(STR_NAME_COAL_MINE));
-        prob_map_gen: 2; // Account for difficulty of finding suitable locatiom
+        prob_map_gen: PRIMARY_IND_PROB_HARD; // Account for difficulty of finding suitable location
         prob_in_game: 0;
 		fund_cost_multiplier: 255;
 		layouts: [

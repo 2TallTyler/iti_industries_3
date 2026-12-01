@@ -18,3 +18,11 @@ const GRAIN_TO_BOOST = 3; // Fuel needed to boost ranch industry production.
 const MAX_STOCKPILE = 4096; // Max stockpile before we throw away cargo.
 
 const STOCKPILE_CONSUMPTION_RATE = 4; // How much of each stockpile to consume per production tick, in total/n. Probably poorly-named.
+
+/* Industry properties */
+
+const PRIMARY_IND_PROB = 4; // Spawn probability of primary industries.
+const PRIMARY_IND_PROB_HARD = PRIMARY_IND_PROB * 2; // Spawn probability of primary industries which are hard to fund due to restrictive placement rules.
+const SECONDARY_IND_PROB = 1; // Spawn probability of secondary industries.
+const SECONDARY_IND_PROB_HARD = SECONDARY_IND_PROB * 2; // Spawn probability of secondary industries which are hard to fund due to restrictive placement rules.
+const BLACKHOLE_IND_PROB = 1; // Spawn probability of black hole industries.
