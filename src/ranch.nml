@@ -118,7 +118,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_stockpile_ranch, incoming_cargo_waiting("G
 /* Location check */
 switch (FEAT_INDUSTRIES, SELF, loc_check_ranch, IsBeingFunded() || (IsTown() && IsInQuadrantSW())) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_LOC_ERROR_PRIMARY);}
 
-item (FEAT_INDUSTRIES, industry_ranch, 12) {
+item (FEAT_INDUSTRIES, industry_ranch, 15) {
     property {
         substitute: INDUSTRYTYPE_TEMPERATE_ARCTIC_FARM;
         life_type: IND_LIFE_TYPE_ORGANIC;

@@ -233,7 +233,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_food_processing_plant, incoming_ca
 	produce_secondary_base_passengers;
 }
 
-item (FEAT_INDUSTRIES, industry_food_processing_plant, 7) {
+item (FEAT_INDUSTRIES, industry_food_processing_plant, 13) {
     property {
         substitute: INDUSTRYTYPE_FOOD_PROCESSING_PLANT;
         override: INDUSTRYTYPE_FOOD_PROCESSING_PLANT;

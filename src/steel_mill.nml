@@ -128,7 +128,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_steel_mill, incoming_cargo_waiting
 	produce_secondary_base_passengers;
 }
 
-item (FEAT_INDUSTRIES, industry_steel_mill, 2) {
+item (FEAT_INDUSTRIES, industry_steel_mill, 8) {
 	property {
 		substitute: INDUSTRYTYPE_STEEL_MILL;
 		override: INDUSTRYTYPE_STEEL_MILL;

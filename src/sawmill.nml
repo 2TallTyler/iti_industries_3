@@ -139,7 +139,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_sawmill, incoming_cargo_waiting("C
 	produce_secondary_base_passengers;
 }
 
-item (FEAT_INDUSTRIES, industry_sawmill, 4) {
+item (FEAT_INDUSTRIES, industry_sawmill, 2) {
 	property {
 		substitute: INDUSTRYTYPE_SAWMILL;
 		life_type: IND_LIFE_TYPE_PROCESSING;

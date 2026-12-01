@@ -132,7 +132,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_recycling_center, incoming_cargo_w
 	produce_secondary_base_passengers;
 }
 
-item (FEAT_INDUSTRIES, industry_recycling_center, 13) {
+item (FEAT_INDUSTRIES, industry_recycling_center, 7) {
     property {
         substitute: INDUSTRYTYPE_PAPER_MILL;
         life_type: IND_LIFE_TYPE_PROCESSING;

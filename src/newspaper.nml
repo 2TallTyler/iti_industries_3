@@ -46,7 +46,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_newspaper, incoming_cargo_waiting(
 switch (FEAT_INDUSTRIES, SELF, loc_check_newspaper, IsBeingFunded() || (IsCity() && NewspaperIsFacingRoad())) {1: return CB_RESULT_LOCATION_ALLOW; return CB_RESULT_LOCATION_DISALLOW;}
 
 /* Newspaper industry */
-item (FEAT_INDUSTRIES, industry_newspaper, 14) {
+item (FEAT_INDUSTRIES, industry_newspaper, 12) {
 	property {
 		substitute: INDUSTRYTYPE_TEMPERATE_BANK;
 		life_type: IND_LIFE_TYPE_PROCESSING;

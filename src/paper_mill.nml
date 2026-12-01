@@ -220,7 +220,7 @@ switch (FEAT_INDUSTRIES, SELF, switch_produce_paper_mill, incoming_cargo_waiting
 	produce_secondary_base_passengers;
 }
 
-item (FEAT_INDUSTRIES, industry_paper_mill, 10) {
+item (FEAT_INDUSTRIES, industry_paper_mill, 14) {
 	property {
 		substitute: INDUSTRYTYPE_PAPER_MILL;
 		life_type: IND_LIFE_TYPE_PROCESSING;

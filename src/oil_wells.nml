@@ -123,7 +123,7 @@ tilelayout industry_layout_oil_wells_2 {
 /* Location check */
 switch (FEAT_INDUSTRIES, SELF, loc_check_oil_wells, IsBeingFunded() || (IsTown() && IsInQuadrantS() && IndustryElevationCheck(0, 4))) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_LOC_ERROR_PRIMARY);}
 
-item (FEAT_INDUSTRIES, industry_oil_wells, 8) {
+item (FEAT_INDUSTRIES, industry_oil_wells, 11) {
 	property {
 		substitute: INDUSTRYTYPE_OIL_WELLS;
 		life_type: IND_LIFE_TYPE_EXTRACTIVE;

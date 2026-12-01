@@ -34,7 +34,7 @@ switch (FEAT_INDUSTRIES, SELF, loc_check_import_export_0,
 	((DistanceFromWaterOrLand(8) && AvoidIndustryType(industry_import_export_0, 512)) || IsBeingFunded())
 ) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_ERR_IMPORT_EXPORT_LOCATION);}
 
-item (FEAT_INDUSTRIES, industry_import_export_0, 17) {
+item (FEAT_INDUSTRIES, industry_import_export_0, 10) {
 	property {
 		substitute: 9;
 		name: string(STR_IMPORT_EXPORT);
