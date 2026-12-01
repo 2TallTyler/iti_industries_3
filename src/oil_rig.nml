@@ -1,0 +1,27 @@
+
+switch (FEAT_INDUSTRIES, SELF, loc_check_oil_rig,
+	IsBeingFunded() || (IsNearMapEdge(32) && DistanceFromWaterOrLand(8) && IsInQuadrantE())
+) {1: return CB_RESULT_LOCATION_ALLOW; return string(STR_ERR_IMPORT_EXPORT_LOCATION);}
+
+item (FEAT_INDUSTRIES, industry_oil_rig, 5) {
+	property {
+		substitute: INDUSTRYTYPE_OIL_RIG;
+		life_type: IND_LIFE_TYPE_EXTRACTIVE;
+        cargo_types: [
+			produce_cargo("OIL_", PRIMARY_BOOSTED_PRODUCTION),
+            produce_cargo("PASS", PRIMARY_PASSENGER_BOOSTED_PRODUCTION),
+		];
+		name: TTD_STR_INDUSTRY_NAME_OIL_RIG;
+        prob_map_gen: PRIMARY_IND_PROB;
+        prob_in_game: 0;
+		fund_cost_multiplier: 255;
+	}
+	graphics {
+        location_check: loc_check_oil_rig;
+        construction_probability: (current_year >= 1960) ? PRIMARY_IND_PROB : 0;
+        /* Don't allow any production changes */
+		build_prod_change: 16; // 100% production
+		monthly_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+		random_prod_change: CB_RESULT_IND_PROD_NO_CHANGE;
+	}
+}

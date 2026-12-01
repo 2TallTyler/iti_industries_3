@@ -9,7 +9,7 @@ newgrf_name = "iti_industries_3"
 header_stuff = ["header", "constants", "cargos", "functions"]
 
 # Files to place in alphabetical order below
-unordered_stuff = ["coal_mine", "iron_mine", "steel_mill", "forest", "sawmill", "factory", "food_processing_plant", "oil_wells", "oil_refinery", "paper_mill", "farm", "ranch", "recycling_center", "newspaper", "power_plant", "import_export",]
+unordered_stuff = ["coal_mine", "iron_mine", "steel_mill", "forest", "sawmill", "factory", "food_processing_plant", "oil_rig", "oil_wells", "oil_refinery", "paper_mill", "farm", "ranch", "recycling_center", "newspaper", "power_plant", "import_export",]
 
 # Do you want to copy the completed NewGRF to your OpenTTD folder? (If in the typical location at "~/Documents/OpenTTD/newgrf")
 copy_bool = False

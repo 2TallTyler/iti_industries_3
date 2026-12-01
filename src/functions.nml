@@ -90,17 +90,12 @@ switch (FEAT_INDUSTRIES, SELF, IsInQuadrantN,
 ) {return;}
 
 /**
- * This function is UNUSED but kept for reference for other NewGRF authors!
- *
  * Check if an industry is in the East quadrant of the map.
  * @return 1 if this is true, or param_primary_quadrants disables this feature, else 0.
  */
-
-/*
 switch (FEAT_INDUSTRIES, SELF, IsInQuadrantE,
 	!param_primary_quadrants || (GetTileX() < (map_x_edge / 2) && GetTileY() > (map_y_edge / 2))
 ) {return;}
-*/
 
 /**
  * Check if an industry is in the South quadrant of the map.
@@ -158,14 +153,15 @@ switch (FEAT_INDUSTRIES, SELF, CheckSecondaryConstruction, IsBeingFunded() || Is
 	{1: return CB_RESULT_LOCATION_ALLOW; return CB_RESULT_LOCATION_DISALLOW;}
 
 /**
- * Checks if an industry is suitably close to the edge of the map
- * @returns 1 if it is close enouugh, else 0
+ * Checks if an industry is suitably close to the edge of the map.
+ * @param distance The required distance to the map edge.
+ * @returns 1 if it is close enough, else 0.
  */
-switch (FEAT_INDUSTRIES, SELF, IsNearMapEdge, 
-	(GetTileX() < 4) ||
-	((map_x_edge - GetTileX()) < 8) ||
-	(GetTileY() < 4) ||
-	((map_y_edge - GetTileY()) < 8)
+switch (FEAT_INDUSTRIES, SELF, IsNearMapEdge, distance,
+	(GetTileX() < distance) ||
+	((map_x_edge - GetTileX()) < distance * 2) ||
+	(GetTileY() < distance) ||
+	((map_y_edge - GetTileY()) < distance * 2)
 ) {return;}
 
 /* Empty production block. */
