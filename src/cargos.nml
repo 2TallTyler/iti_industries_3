@@ -495,7 +495,7 @@ item (FEAT_CARGOS, cargo_waste, 20) {
         town_growth_effect:         TOWNGROWTH_NONE;
         town_growth_multiplier:     0;
         town_production_effect:     TOWNPRODUCTION_MAIL;
-        town_production_multiplier: 1;
+        town_production_multiplier: 0.5;
         units_of_cargo:             TTD_STR_TONS;
         items_of_cargo:             string(STR_CARGO_QUANTITY_WASTE);
         penalty_lowerbound:         30;
