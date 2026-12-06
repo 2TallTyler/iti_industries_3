@@ -17,7 +17,7 @@ const GRAIN_TO_BOOST = 3; // Fuel needed to boost ranch industry production.
 
 const MAX_STOCKPILE = 4096; // Max stockpile before we throw away cargo.
 
-const STOCKPILE_CONSUMPTION_RATE = 4; // How much of each stockpile to consume per production tick, in total/n. Probably poorly-named.
+const STOCKPILE_CONSUMPTION_RATE = 8; // How much of each stockpile to consume per production tick, in total/n. Probably poorly-named.
 
 /* Industry properties */
 
