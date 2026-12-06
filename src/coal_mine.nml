@@ -55,7 +55,7 @@ switch (FEAT_INDUSTRYTILES, SELF, switch_coal_mine_animation_1, animation_frame)
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_1) { // hoist
 property {
 	substitute:				02; 
-	accepted_cargos: 		[[PASS, 8]];
+	accepted_cargos: 		[[PASS, 8], [FUEL, 8]];
 	animation_info:			[ANIMATION_LOOPING, 3];
 	animation_speed:		2;
 	animation_triggers:		bitmask(ANIM_TRIGGER_INDTILE_DISTRIBUTES_CARGO, ANIM_TRIGGER_INDTILE_INDUSTRY_LOOP);
@@ -66,27 +66,27 @@ graphics {
 }}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_2) { // long building
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_2;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_3) { // elevated building
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_3;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_4) { // single tile coal pile
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_4;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_5_N) { // large coal pile N
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_5_N;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_5_W) { // large coal pile W
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_5_W;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_coal_mine_6) { // blank tile
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_coal_mine_6;}}
 
 tilelayout industry_layout_coal_mine {

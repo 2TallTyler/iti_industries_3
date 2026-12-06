@@ -22,55 +22,55 @@ spritelayout sprlay_iron_mine_32 {ground{sprite:2339;}}
 spritelayout sprlay_iron_mine_33 {ground{sprite:2340;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_00) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_00;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_01) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_01;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_02) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_02;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_03) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_03;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_10) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_10;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_11) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_11;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_12) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_12;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_13) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_13;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_20) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_20;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_21) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_21;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_22) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_22;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_23) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_23;}}
 
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_30) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_30;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_31) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_31;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_32) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_32;}}
 item (FEAT_INDUSTRYTILES, ind_tile_iron_mine_33) {
-property {substitute:	02; accepted_cargos: [[PASS, 8]];}
+property {substitute:	02; accepted_cargos: [[PASS, 8], [FUEL, 8]];}
 graphics {default:		sprlay_iron_mine_33;}}
 
 tilelayout industry_layout_iron_mine {
