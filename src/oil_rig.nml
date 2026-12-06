@@ -9,7 +9,7 @@ item (FEAT_INDUSTRIES, industry_oil_rig, 5) {
 		life_type: IND_LIFE_TYPE_EXTRACTIVE;
         cargo_types: [
 			produce_cargo("OIL_", PRIMARY_BOOSTED_PRODUCTION),
-            produce_cargo("PASS", PRIMARY_PASSENGER_BOOSTED_PRODUCTION),
+            produce_cargo("PASS", PRIMARY_PASSENGER_OILRIG_PRODUCTION),
 		];
 		name: TTD_STR_INDUSTRY_NAME_OIL_RIG;
         prob_map_gen: PRIMARY_IND_PROB;

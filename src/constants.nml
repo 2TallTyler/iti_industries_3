@@ -6,6 +6,7 @@ const PRIMARY_BASE_PRODUCTION = 16; // Base production per 256 ticks.
 const PRIMARY_BOOSTED_PRODUCTION = PRIMARY_BASE_PRODUCTION * 2; // Boosted production per 256 ticks.
 const PRIMARY_PASSENGER_BASE_PRODUCTION = 4; // Base passenger production per 256 ticks.
 const PRIMARY_PASSENGER_BOOSTED_PRODUCTION = PRIMARY_PASSENGER_BASE_PRODUCTION * 2; // Boosted passenger production per 256 ticks.
+const PRIMARY_PASSENGER_OILRIG_PRODUCTION = PRIMARY_PASSENGER_BASE_PRODUCTION / 2; // Oil Rig passenger production per 256 ticks.
 
 const SECONDARY_DEFAULT_CONSUMPTION = 48; // Default target consumption rate for a secondary industry.
 
