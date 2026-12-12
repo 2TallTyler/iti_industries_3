@@ -27,7 +27,7 @@ STR_OIL_REFINERY_HELPTEXT           :{BLACK}Recipes:{} {YELLOW}3 oil{BLACK} -> {
 STR_PAPER_MILL_HELPTEXT             :{BLACK}Recipes:{} {YELLOW}8 scrap paper{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}8 paper{} {YELLOW}4 wood chips{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}4 paper{} {YELLOW}4 logs{BLACK} + {YELLOW}1 chemicals {BLACK} -> {YELLOW}4 paper
 STR_RANCH_HELPTEXT                  :{BLACK}Deliver {YELLOW}grain{BLACK} for double production
 STR_RECYCLING_CENTER_HELPTEXT       :{BLACK}Recipes:{} {YELLOW}4 waste{BLACK} -> {YELLOW}1 scrap metal{BLACK} + {YELLOW}1 scrap paper
-STR_SAWMILL_HELPTEXT                :{BLACK}Recipes:{} {YELLOW}4 wood{BLACK} + {YELLOW}1 chemicals{BLACK} -> {YELLOW}3 lumber{BLACK} + {YELLOW}1 wood chips
+STR_SAWMILL_HELPTEXT                :{BLACK}Recipes:{} {YELLOW}4 logs{BLACK} + {YELLOW}1 chemicals{BLACK} -> {YELLOW}3 lumber{BLACK} + {YELLOW}1 wood chips
 STR_STEEL_MILL_HELPTEXT             :{BLACK}Recipes:{} {YELLOW}3 iron ore{BLACK} + {YELLOW}1 coal{BLACK} -> {YELLOW}3 steel{BLACK}{} {YELLOW}1 scrap metal{BLACK} -> {YELLOW}1 steel
 
 STR_LOC_ERROR_PRIMARY               :Primary industries cannot be funded near cities and must be at a suitable elevation.
